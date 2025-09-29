@@ -1,0 +1,24 @@
+services:
+  # Nome do nosso serviço
+  app-php-mysql:
+    # Constrói a imagem a partir do Dockerfile na pasta atual (.)
+    build: .
+    # Nome que daremos ao contêiner
+    container_name: meu_servidor_web
+    # Mapeia a porta 8080 do seu computador para a porta 80 do contêiner
+    ports:
+      - "8080:80"
+    # Monta o volume para persistir os dados do MySQL
+    volumes:
+      - mysql_data:/var/lib/mysql
+    # Define as variáveis de ambiente que o PHP e o start.sh vão usar
+    environment:
+      - DB_HOST=localhost
+      - DB_DATABASE=aula_docker_db
+      - DB_USER=dev_user
+      - DB_PASSWORD=dev_password
+
+# Declara o volume nomeado para garantir a persistência dos dados
+volumes:
+
+  mysql_data:
